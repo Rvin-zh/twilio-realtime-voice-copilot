@@ -102,7 +102,7 @@ A sanitized end-to-end test suite (synthetic caller audio via OpenAI TTS `gpt-4o
 - **Scenario 2 (Caller Barge-In & Preference Correction, 49.45s):** [`full_call.wav`](./examples/live_demo_2026-12-21/recordings/scenario_2_bargein_and_zip_correction/full_call.wav) | [`transcript.txt`](./examples/live_demo_2026-12-21/recordings/scenario_2_bargein_and_zip_correction/transcript.txt)
 - **Scenario 3 (Out-of-Scope Escalation & Phonetic Readback, 38.49s):** [`full_call.wav`](./examples/live_demo_2026-12-21/recordings/scenario_3_unsupported_zip_and_escalation/full_call.wav) | [`transcript.txt`](./examples/live_demo_2026-12-21/recordings/scenario_3_unsupported_zip_and_escalation/transcript.txt) | Ticket `TKT-KBPVUF` saved in **7.7 ms**
 - **Scenario 4 (Safety Moderation & 4-Way Latency Benchmark):** [`moderation_results.json`](./examples/live_demo_2026-12-21/recordings/scenario_4_moderation_and_model_benchmark/moderation_results.json) (307 to 512 ms) | [`benchmark_results.json`](./examples/live_demo_2026-12-21/recordings/scenario_4_moderation_and_model_benchmark/benchmark_results.json) (0.002 ms deterministic vs. 680.5 ms `gemini-2.5-flash-lite` vs. 1,811.6 ms `gpt-4o-mini`)
-- **Sanitized Logs & DB Output:** [`server_and_agent.log`](./examples/live_demo_2026-12-21/logs/server_and_agent.log) | [`db_snapshot.json`](./examples/live_demo_2026-12-21/db_snapshot.json)
+- **DB Output:** [`db_snapshot.json`](./examples/live_demo_2026-12-21/db_snapshot.json) *(raw runtime `.log` files stay gitignored by default)*
 
 All recordings, transcripts, and logs are scrubbed of API keys, credentials, and local paths; `.env` and database files are strictly excluded.
 
