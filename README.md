@@ -1,49 +1,63 @@
-# Twilio Real-Time Voice & Live Call Copilot Architecture (Sanitized Demo)
+# Twilio Real-Time Voice Agent & Live Call Copilot (Sanitized Reference)
 
-A sanitized, runnable reference implementation extracted from a private production Twilio voice-agent system. It demonstrates **Twilio Media Streams** (`WebSocket`), real-time audio handling, **fast-path sub-agents** (keeping heavy LLM work off the live call path), **live rolling transcript summarization**, **model latency benchmarking**, **deterministic tool execution**, **guardrails/moderation**, PostgreSQL persistence, and automated unit tests.
+A sanitized, runnable reference implementation extracted from a private production Twilio voice system. It demonstrates **Twilio Media Streams** (`WebSocket`), native **8 kHz `g711_ulaw`** audio handling, **turn-taking and PSTN echo control**, **fast-path sub-agents** (keeping heavy LLM work off the live call path), **parallel moderation**, **rolling transcript summarization**, **model latency benchmarking**, **deterministic backend tools**, PostgreSQL persistence, and automated unit tests.
 
 > **Note:** Client-specific branding, proprietary documents, uploaded media, and credentials have been stripped so the core Twilio + real-time AI architecture can be reviewed cleanly.
 
 ---
 
-## Why This Architecture Fits Live Sales Call Coaching
+## Two Production Patterns Supported
 
-Live sales reps need answers in **under 1–2 seconds** while a prospect is still talking—not 5–8 seconds later. Sending every live transcript chunk directly to a large frontier model introduces noticeable lag and unnecessary API spend.
+This codebase serves as a single foundation for two real-world telephony workflows:
 
-This codebase demonstrates the core building blocks required for a **live B2B sales copilot** (such as dual-track Twilio calls with real-time pricing checks, objection cards, contract-term mismatch alerts, and post-call CRM logging):
+1. **Autonomous Inbound & Outbound Voice Agents** (lead qualification, document chasing, scheduling/booking, diagnostic intake, and human handover)
+2. **Real-Time Live Call Copilots** (dual-track Customer/Agent transcription, instant pricing/policy checks, objection or compliance cards, mismatch alerts, and post-call CRM logging)
 
-| Capability in This Repo | File(s) | Direct Extension for a Live Sales Call Copilot |
-|---|---|---|
-| **Twilio Voice Webhook & Media Stream** | `app/main.py`, `scripts/update_twilio_webhook.py`, `scripts/debug_twilio.py` | Enable `track="both_tracks"` on Twilio `<Stream>` to stream **Customer (inbound)** and **Rep (outbound)** audio separately without speaker-diarization lag |
-| **Real-Time Audio & Turn Pipeline** | `ai_agent/openai_realtime.py`, `ai_agent/gemini_config.py` | Pipe dual-track PCM/mulaw streams into streaming STT (e.g., Deepgram Nova-2/3) emitting speaker-tagged partials in ~250ms |
-| **Fast-Path Sub-Agent & Latency Benchmarks** | `ai_agent/proposer.py`, `scripts/compare_proposer_models.py` | Route live pricing checks & objection suggestions to low-latency models (**Gemini Flash / Claude Haiku / GPT-4o-mini**) + deterministic approved-sheet lookup instead of blocking on a heavyweight model |
-| **Rolling Transcript Summarizer** | `ai_agent/summarizer.py` | Maintain compact live call state during the call and emit a structured post-call summary + disposition JSON straight to the CRM webhook/API |
-| **Deterministic Tool & Policy Guards** | `ai_agent/tool_registry.py`, `ai_agent/tools.py`, `ai_agent/moderation.py` | Compare rep-quoted rates, speeds, install fees, and contract terms against approved pricing tables and trigger instant visual mismatch alerts |
-| **Persistence, Docker & Unit Tests** | `app/db.py`, `app/models.py`, `Dockerfile`, `docker-compose.yml`, `scripts/run_unit_tests.py` | Store call logs, pricing sheets, alert history, and CRM sync status with reproducible Docker deployment and automated regression tests |
+| Capability in This Repo | File(s) | Autonomous Voice Agent Use | Live Call Copilot Use |
+|---|---|---|---|
+| **Twilio Voice Webhook & Media Stream** | `app/main.py`, `scripts/update_twilio_webhook.py`, `scripts/debug_twilio.py` | Answer or place calls over `/twilio/voice` and stream live `8 kHz g711_ulaw` audio on `/twilio/stream` | Enable `track="both_tracks"` on Twilio `<Stream>` to separate **Caller** and **Rep** audio without diarization lag |
+| **Realtime Audio, Barge-In & Echo Gate** | `ai_agent/openai_realtime.py`, `ai_agent/gemini_config.py` | `semantic_vad` (`eagerness="medium"`), `interrupt_response=True` barge-in, and a PSTN echo gate that drops phantom carrier-echo turns | Pipe dual-track streams into low-latency streaming STT for speaker-tagged partials with clean turn boundaries |
+| **Fast-Path Sub-Agent & Latency Benchmarks** | `ai_agent/proposer.py`, `scripts/compare_proposer_models.py` | Move heavier lookups, scheduling choices, and structured extraction off the live audio loop to avoid dead air | Route live coaching cards and policy checks to fast models (**Gemini Flash / Claude Haiku / GPT-4o-mini**) + table lookups |
+| **Rolling Transcript Summarizer** | `ai_agent/summarizer.py` | Maintain compact call state in PostgreSQL so transfers, retries, and follow-ups carry full context | Emit structured post-call summaries, quoted terms, action items, and disposition JSON to CRM APIs |
+| **Parallel Safety & Moderation** | `ai_agent/moderation.py` | Run `omni-moderation-latest` (~80 to 200ms p50) in parallel with the live loop so safety checks do not add turn lag | Detect compliance issues, caller frustration, or escalation triggers without slowing down live coaching updates |
+| **Deterministic Tool & Policy Guards** | `ai_agent/tool_registry.py`, `ai_agent/tools.py`, `ai_agent/slot_preferences.py` | Execute typed booking, availability, email, and deal-state lookups strictly in code | Compare quoted rates, durations, fees, and contract terms against approved reference sheets and alert on mismatches |
+| **Uploads, Notifications & Diagnostics** | `app/upload_routes.py`, `app/vision.py`, `app/email_service.py` | Handle optional media/document follow-ups and confirmation/handover emails cleanly | Attach post-call checklists, transcripts, and structured audit notifications |
+| **Persistence, Docker & Tests** | `app/db.py`, `app/models.py`, `Dockerfile`, `docker-compose.yml`, `scripts/run_unit_tests.py` | Store call records, summaries, state, and audit logs with reproducible Docker deploys and unit tests | Persist call logs, reference pricing/policy tables, alert history, and CRM sync status |
 
 ---
 
 ## Architecture Overview
 
 ```text
-Twilio Live Call (Dual Track: Customer + Sales Rep)
-        │
-        ▼  WebSocket (/twilio/stream)
+Twilio PSTN Call (Inbound / Outbound / Dual-Track)
+        |
+        v  WebSocket (/twilio/stream, 8 kHz g711_ulaw)
 FastAPI Real-Time Gateway (app/main.py)
-        │
-        ├──► Streaming Dual-Channel STT (Customer / Rep speaker tags)
-        │
-        ├──► Fast-Path Coaching Engine (Sub-second UI updates)
-        │      ├── Deterministic Approved Pricing & Contract Sheet Lookup
-        │      ├── Term-Mismatch Detector (flags off-sheet quotes immediately)
-        │      └── Fast Model (Gemini Flash / Claude Haiku) -> Objection & Pricing Cards
-        │
-        └──► Post-Call Pipeline (ai_agent/summarizer.py)
-               ├── Structured Call Summary, Quoted Terms & Next Steps
-               └── CRM API / Webhook Logger + PostgreSQL Audit Trail
+        |
+        +---> LIVE AUDIO / HOT PATH (ai_agent/openai_realtime.py)
+        |       - semantic_vad (eagerness="medium") + natural barge-in
+        |       - PSTN echo gate (drops carrier echo / phantom turns)
+        |       - Autonomous mode: direct conversational replies
+        |       - Copilot mode: dual-track speaker-tagged partials
+        |
+        +---> PARALLEL BACKGROUND & FAST-PATH CHECKS (Zero Dead Air)
+        |       - Moderation (ai_agent/moderation.py, ~80 to 200ms p50)
+        |       - Fast sub-agent (ai_agent/proposer.py, low-latency model)
+        |       - Deterministic tools & policy/sheet lookups (ai_agent/tools.py)
+        |       - Slot/callback logic (ai_agent/slot_preferences.py)
+        |
+        +---> STATE, SUMMARY & HANDOVER (ai_agent/summarizer.py + app/db.py)
+                - Rolling call state & audit logs in PostgreSQL
+                - Structured post-call summary & CRM/deal webhook payload
+                - Email confirmations & optional follow-up links
 ```
 
-See [ARCHITECTURE.md](./ARCHITECTURE.md) for latency budgets, model-tier trade-offs (fast models vs heavyweight Claude Sonnet on live calls), and pilot rollout details.
+### Common Production Extensions
+Because the telephony webhook, streaming loop, parallel moderation, and rolling PostgreSQL state are decoupled, teams commonly add these two pieces on top without rewriting the core server:
+- **Outbound Voicemail & Warm Handover:** Pair Twilio Answering Machine Detection (AMD) and TwiML `<Dial>` redirects with the rolling summary from `ai_agent/summarizer.py` so human reps or brokers receive a compact handover card before answering.
+- **Compliance & Replay Evaluation:** Add upfront AI-disclosure/consent prompts, PII masking, and offline transcript replay suites in CI (re-running prompt or tool changes against anonymized past calls) before promoting changes to live traffic.
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for latency budgets, PSTN echo/barge-in design, model-tier trade-offs, and evaluation guidance.
 
 ---
 
@@ -55,19 +69,26 @@ app/
   db.py, models.py     PostgreSQL + SQLAlchemy 2.0 session & schema layer
   config.py            Environment-driven configuration
   seed.py              Sample synthetic database seeder
+  email_service.py     Transactional confirmation & notification emails
+  upload_routes.py     Supporting file upload endpoints
+  vision.py            Deterministic photo/document inspection helpers
 ai_agent/
-  openai_realtime.py   Real-time WebSocket audio session & tool-call loop
-  proposer.py          Low-latency sub-agent for structured real-time recommendations
+  openai_realtime.py   Real-time WebSocket audio session, semantic_vad, echo gate & tool loop
+  gemini_config.py     Fast-model (Gemini Flash) client configuration (low-latency mode)
+  proposer.py          Off-hot-path sub-agent for structured real-time decisions/suggestions
   summarizer.py        Rolling live call summarizer & structured output extractor
   tool_registry.py     Typed tool definitions and schema contracts
   tools.py             Deterministic backend tool handlers
-  moderation.py        Safety & policy guardrails
-  gemini_config.py     Fast-model (Gemini Flash) client configuration
+  slot_preferences.py  Scheduling & time-slot matching helpers
+  moderation.py        Parallel safety & policy moderation (omni-moderation-latest)
+  prompt.py            System prompt assembly & policy framing
 scripts/
   compare_proposer_models.py   Side-by-side latency & quality benchmark across models
   debug_twilio.py              Twilio webhook & call-log diagnostics
   update_twilio_webhook.py     Programmatic Twilio webhook configuration
   run_unit_tests.py            Automated unit test runner
+  test_*_unit.py               Focused unit tests (realtime, proposer, summarizer, moderation, tools, prompts)
+  test_tier3_integration.py    End-to-end integration test script
 ```
 
 ---
