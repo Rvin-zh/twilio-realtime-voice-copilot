@@ -1,0 +1,6 @@
+ASSISTANT: Hi there, what seems to be going on with your appliance today?
+USER: Hello, my washer is leaking water from the bottom.
+ASSISTANT: Got it, washer leaking from the bottom, no error code, hoses and drain filter checked. Any time preference for the appointment?
+ASSISTANT: Let me check what's available for you...
+USER: Jump in. I actually prefer a morning slot if you have one, not afternoon.
+ASSISTANT: I don't have an exact match for that, but I can offer Tue Dec 22, 9am-11am, or Wed Dec 23, 9am-11am. Which works better?

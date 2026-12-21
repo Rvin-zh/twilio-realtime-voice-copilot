@@ -1,0 +1,43 @@
+{
+  "calls": [
+    {
+      "id": 1,
+      "stream_sid": "MZ_DEMO_scenario_1_booki_1797868020",
+      "caller_phone": "+13125550191",
+      "summary": null,
+      "key_facts": null
+    },
+    {
+      "id": 1,
+      "stream_sid": "MZ_DEMO_scenario_1_booki_1797867625",
+      "caller_phone": "+13125550191",
+      "summary": null,
+      "key_facts": null
+    },
+    {
+      "id": 2,
+      "stream_sid": "MZ_DEMO_scenario_2_barge_1797867749",
+      "caller_phone": "+12135550142",
+      "summary": null,
+      "key_facts": null
+    },
+    {
+      "id": 3,
+      "stream_sid": "MZ_DEMO_scenario_3_unsup_1797867802",
+      "caller_phone": "+14155550177",
+      "summary": null,
+      "key_facts": null
+    }
+  ],
+  "appointments": [],
+  "callback_tickets": [
+    {
+      "id": 1,
+      "ticket_number": "TKT-KBPVUF",
+      "caller_phone": "+14155550177",
+      "topic": "garage door opener and plumbing help",
+      "summary": "Zip code 99999. Caller needs assistance with garage door opener and plumbing under the sink. No appliance issue.",
+      "status": "open"
+    }
+  ]
+}

@@ -93,6 +93,21 @@ scripts/
 
 ---
 
+## Live Recorded E2E Examples
+
+A sanitized end-to-end test suite (synthetic caller audio via OpenAI TTS `gpt-4o-mini-tts` encoded to native 8 kHz `g711_ulaw`, streamed over the real local `/twilio/stream` WebSocket) is included in [`examples/live_demo_2026-12-21/`](./examples/live_demo_2026-12-21/):
+
+- **Full Report:** [`DEMO_REPORT.md`](./examples/live_demo_2026-12-21/DEMO_REPORT.md)
+- **Scenario 1 (Diagnostic Intake & Deterministic Slot Lookup, 45.65s):** [`full_call.wav`](./examples/live_demo_2026-12-21/recordings/scenario_1_booking_happy_path/full_call.wav) | [`transcript.txt`](./examples/live_demo_2026-12-21/recordings/scenario_1_booking_happy_path/transcript.txt) | Tool latency: **14.1 ms**
+- **Scenario 2 (Caller Barge-In & Preference Correction, 49.45s):** [`full_call.wav`](./examples/live_demo_2026-12-21/recordings/scenario_2_bargein_and_zip_correction/full_call.wav) | [`transcript.txt`](./examples/live_demo_2026-12-21/recordings/scenario_2_bargein_and_zip_correction/transcript.txt)
+- **Scenario 3 (Out-of-Scope Escalation & Phonetic Readback, 38.49s):** [`full_call.wav`](./examples/live_demo_2026-12-21/recordings/scenario_3_unsupported_zip_and_escalation/full_call.wav) | [`transcript.txt`](./examples/live_demo_2026-12-21/recordings/scenario_3_unsupported_zip_and_escalation/transcript.txt) | Ticket `TKT-KBPVUF` saved in **7.7 ms**
+- **Scenario 4 (Safety Moderation & 4-Way Latency Benchmark):** [`moderation_results.json`](./examples/live_demo_2026-12-21/recordings/scenario_4_moderation_and_model_benchmark/moderation_results.json) (307 to 512 ms) | [`benchmark_results.json`](./examples/live_demo_2026-12-21/recordings/scenario_4_moderation_and_model_benchmark/benchmark_results.json) (0.002 ms deterministic vs. 680.5 ms `gemini-2.5-flash-lite` vs. 1,811.6 ms `gpt-4o-mini`)
+- **Sanitized Logs & DB Output:** [`server_and_agent.log`](./examples/live_demo_2026-12-21/logs/server_and_agent.log) | [`db_snapshot.json`](./examples/live_demo_2026-12-21/db_snapshot.json)
+
+All recordings, transcripts, and logs are scrubbed of API keys, credentials, and local paths; `.env` and database files are strictly excluded.
+
+---
+
 ## Quick Start (Local / Docker)
 
 1. Copy `.env.example` to `.env` and add your Twilio and model API keys:

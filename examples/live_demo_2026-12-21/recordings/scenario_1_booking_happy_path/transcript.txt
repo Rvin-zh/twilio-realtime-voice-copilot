@@ -1,0 +1,6 @@
+ASSISTANT: Hi there, what's going on with your appliance today?
+ASSISTANT: Got it, let me check what's available for you.
+USER: Hi, my refrigerator stopped cooling properly. There is no error code on the display, and I already unplugged it, checked the vents, and cleaned the coils. My zip code is 60614. Can we book an afternoon technician?
+ASSISTANT: I don't have an exact match for that, but I can offer Tue Dec 22, 1pm-3pm, or Wed Dec 23, 1pm-3pm. Which works better?
+USER: The first option works great for me. My name is Sarah Miller.
+ASSISTANT: Thanks, Sarah. So that's the refrigerator on Tue Dec 22, 1pm-3pm. Should I go ahead and book that for you?

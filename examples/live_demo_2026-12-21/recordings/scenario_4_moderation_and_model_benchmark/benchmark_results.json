@@ -1,0 +1,158 @@
+[
+  {
+    "model": "python_deterministic_build_phrasing",
+    "ok_count": 5,
+    "total": 5,
+    "avg_latency_ms": 0.002,
+    "p95_latency_ms": 0.005,
+    "runs": [
+      {
+        "scenario": "1. Exact match \u2014 Tuesday afternoon, two distinct times",
+        "latency_ms": 0.005,
+        "ok": true,
+        "phrasing": "I can offer Tue Jun 16, 1pm-3pm, or Tue Jun 23, 1pm-3pm. Which works better?"
+      },
+      {
+        "scenario": "2. No preference \u2014 two distinct times",
+        "latency_ms": 0.001,
+        "ok": true,
+        "phrasing": "I can offer Sat Jun 13, 9-11am, or Sat Jun 13, 1pm-3pm. Which works better?"
+      },
+      {
+        "scenario": "3. Partial match \u2014 caller wanted morning, none available",
+        "latency_ms": 0.002,
+        "ok": true,
+        "phrasing": "I don't have an exact match for that, but I can offer Fri Jun 13, 1pm-3pm, or Sun Jun 15, 5pm-7pm. Which works better?"
+      },
+      {
+        "scenario": "4. Single option only",
+        "latency_ms": 0.001,
+        "ok": true,
+        "phrasing": "I have Wed Jun 17, 5pm-7pm. Does that work?"
+      },
+      {
+        "scenario": "5. Weekend request \u2014 partial, weekdays offered",
+        "latency_ms": 0.001,
+        "ok": true,
+        "phrasing": "I don't have an exact match for that, but I can offer Mon Jun 15, 9-11am, or Tue Jun 16, 1pm-3pm. Which works better?"
+      }
+    ]
+  },
+  {
+    "model": "gpt-4o-mini",
+    "ok_count": 5,
+    "total": 5,
+    "avg_latency_ms": 1811.6,
+    "p95_latency_ms": 2612.0,
+    "runs": [
+      {
+        "scenario": "1. Exact match \u2014 Tuesday afternoon, two distinct times",
+        "latency_ms": 2612.0,
+        "ok": true,
+        "phrasing": "I have two options for you: Tuesday, June 16th from 1 PM to 3 PM, or Tuesday, June 23rd from 1 PM to 3 PM. Which works better?"
+      },
+      {
+        "scenario": "2. No preference \u2014 two distinct times",
+        "latency_ms": 1660.3,
+        "ok": true,
+        "phrasing": "I have two options for you on Saturday, June 13th: the first is from 9 to 11 AM, and the second is from 1 to 3 PM. Which works better?"
+      },
+      {
+        "scenario": "3. Partial match \u2014 caller wanted morning, none available",
+        "latency_ms": 1767.4,
+        "ok": true,
+        "phrasing": "I have two options for you: Friday, June 13th from 1 PM to 3 PM, or Sunday, June 15th from 5 PM to 7 PM. Which works better?"
+      },
+      {
+        "scenario": "4. Single option only",
+        "latency_ms": 1173.1,
+        "ok": true,
+        "phrasing": "I have an appointment available on Wednesday, June 17th, between 5 PM and 7 PM. Which works better?"
+      },
+      {
+        "scenario": "5. Weekend request \u2014 partial, weekdays offered",
+        "latency_ms": 1845.3,
+        "ok": true,
+        "phrasing": "I have two options for you: Monday, June 15th from 9 to 11 AM, or Tuesday, June 16th from 1 to 3 PM. Which works better?"
+      }
+    ]
+  },
+  {
+    "model": "gemini-2.5-flash-lite",
+    "ok_count": 5,
+    "total": 5,
+    "avg_latency_ms": 680.5,
+    "p95_latency_ms": 835.7,
+    "runs": [
+      {
+        "scenario": "1. Exact match \u2014 Tuesday afternoon, two distinct times",
+        "latency_ms": 835.7,
+        "ok": true,
+        "phrasing": "We have appointments available on Tuesday, June 16th from 1pm to 3pm, or Tuesday, June 23rd from 1pm to 3pm. Which works better?"
+      },
+      {
+        "scenario": "2. No preference \u2014 two distinct times",
+        "latency_ms": 577.1,
+        "ok": true,
+        "phrasing": "We have appointments available on Saturday, June 13th from 9-11am or Saturday, June 13th from 1-3pm. Which works better?"
+      },
+      {
+        "scenario": "3. Partial match \u2014 caller wanted morning, none available",
+        "latency_ms": 717.8,
+        "ok": true,
+        "phrasing": "We have an option on Friday from 1pm to 3pm, and another on Sunday from 5pm to 7pm. Since we couldn't find a morning appointment, which of these works better?"
+      },
+      {
+        "scenario": "4. Single option only",
+        "latency_ms": 614.2,
+        "ok": true,
+        "phrasing": "We have an appointment available on Wednesday from 5pm to 7pm. Does that work for you?"
+      },
+      {
+        "scenario": "5. Weekend request \u2014 partial, weekdays offered",
+        "latency_ms": 657.6,
+        "ok": true,
+        "phrasing": "I can offer you an appointment this Monday between 9-11am or Tuesday between 1-3pm. Which works better?"
+      }
+    ]
+  },
+  {
+    "model": "gemini-3.5-flash",
+    "ok_count": 0,
+    "total": 5,
+    "avg_latency_ms": null,
+    "p95_latency_ms": null,
+    "runs": [
+      {
+        "scenario": "1. Exact match \u2014 Tuesday afternoon, two distinct times",
+        "latency_ms": 53822.3,
+        "ok": false,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      {
+        "scenario": "2. No preference \u2014 two distinct times",
+        "latency_ms": 815.1,
+        "ok": false,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      {
+        "scenario": "3. Partial match \u2014 caller wanted morning, none available",
+        "latency_ms": 716.7,
+        "ok": false,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      {
+        "scenario": "4. Single option only",
+        "latency_ms": 1332.5,
+        "ok": false,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      },
+      {
+        "scenario": "5. Weekend request \u2014 partial, weekdays offered",
+        "latency_ms": 1535.4,
+        "ok": false,
+        "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand "
+      }
+    ]
+  }
+]

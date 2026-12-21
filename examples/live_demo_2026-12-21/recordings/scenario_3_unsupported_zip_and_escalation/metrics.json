@@ -1,0 +1,32 @@
+{
+  "scenario": "scenario_3_unsupported_zip_and_escalation",
+  "stream_sid": "MZ_DEMO_scenario_3_unsup_1797867802",
+  "voice_used": "shimmer",
+  "duration_seconds": 38.49,
+  "caller_audio_bytes_ulaw": 203479,
+  "agent_audio_bytes_ulaw": 307945,
+  "transcript_turns": 5,
+  "tool_calls": [
+    {
+      "name": "call_sFTLQO4GJl425rJR",
+      "args": "{  \n  \"topic\": \"garage door opener and plumbing help\",  \n  \"summary\": \"Zip code 99999. Caller needs assistance with garage door opener and plumbing under the sink. No appliance issue.\" \n}  \n",
+      "latency_ms": 7.7
+    }
+  ],
+  "turn_response_latencies": [
+    {
+      "turn": 1,
+      "first_audio_latency_ms": 1829.1
+    },
+    {
+      "turn": 2,
+      "first_audio_latency_ms": 4964.4
+    }
+  ],
+  "barge_ins_attempted": 0,
+  "events_log": [
+    "tool:call_sFTLQO4GJl425rJR (7.7ms) args={  \n  \"topic\": \"garage door opener and plumbing help\",  \n  \"summary\": \"Zip code 99999. Caller needs assistance with garage door opener and plumbing under the sink. No appliance issue.\" \n}  \n"
+  ],
+  "db_summary": null,
+  "db_key_facts": null
+}

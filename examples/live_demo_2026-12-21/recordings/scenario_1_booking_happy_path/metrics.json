@@ -1,0 +1,32 @@
+{
+  "scenario": "scenario_1_booking_happy_path",
+  "stream_sid": "MZ_DEMO_scenario_1_booki_1797868020",
+  "voice_used": "alloy",
+  "duration_seconds": 45.65,
+  "caller_audio_bytes_ulaw": 337188,
+  "agent_audio_bytes_ulaw": 365211,
+  "transcript_turns": 6,
+  "tool_calls": [
+    {
+      "name": "call_ERE7J8lYTaqfhBzP",
+      "args": "{  \n  \"zip_code\": \"60614\",  \n  \"appliance\": \"refrigerator\",  \n  \"preferences\": \"afternoon\" \n}  \n",
+      "latency_ms": 14.1
+    }
+  ],
+  "turn_response_latencies": [
+    {
+      "turn": 1,
+      "first_audio_latency_ms": 5140.3
+    },
+    {
+      "turn": 2,
+      "first_audio_latency_ms": 4838.4
+    }
+  ],
+  "barge_ins_attempted": 0,
+  "events_log": [
+    "tool:call_ERE7J8lYTaqfhBzP (14.1ms) args={  \n  \"zip_code\": \"60614\",  \n  \"appliance\": \"refrigerator\",  \n  \"preferences\": \"afternoon\" \n}  \n"
+  ],
+  "db_summary": null,
+  "db_key_facts": null
+}

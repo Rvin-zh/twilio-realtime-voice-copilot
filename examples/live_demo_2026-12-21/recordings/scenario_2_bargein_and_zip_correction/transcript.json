@@ -1,0 +1,32 @@
+[
+  {
+    "ts": 1797867757.79,
+    "speaker": "assistant",
+    "text": "Hi there, what seems to be going on with your appliance today?"
+  },
+  {
+    "ts": 1797867764.53,
+    "speaker": "user",
+    "text": "Hello, my washer is leaking water from the bottom."
+  },
+  {
+    "ts": 1797867772.39,
+    "speaker": "assistant",
+    "text": "Got it, washer leaking from the bottom, no error code, hoses and drain filter checked. Any time preference for the appointment?"
+  },
+  {
+    "ts": 1797867782.99,
+    "speaker": "assistant",
+    "text": "Let me check what's available for you..."
+  },
+  {
+    "ts": 1797867795.64,
+    "speaker": "user",
+    "text": "Jump in. I actually prefer a morning slot if you have one, not afternoon."
+  },
+  {
+    "ts": 1797867797.94,
+    "speaker": "assistant",
+    "text": "I don't have an exact match for that, but I can offer Tue Dec 22, 9am-11am, or Wed Dec 23, 9am-11am. Which works better?"
+  }
+]

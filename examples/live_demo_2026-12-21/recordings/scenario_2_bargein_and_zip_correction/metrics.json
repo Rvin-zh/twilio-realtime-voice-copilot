@@ -1,0 +1,36 @@
+{
+  "scenario": "scenario_2_bargein_and_zip_correction",
+  "stream_sid": "MZ_DEMO_scenario_2_barge_1797867749",
+  "voice_used": "echo",
+  "duration_seconds": 49.45,
+  "caller_audio_bytes_ulaw": 276272,
+  "agent_audio_bytes_ulaw": 395620,
+  "transcript_turns": 6,
+  "tool_calls": [
+    {
+      "name": "call_7HPYfl69hLUVvzcT",
+      "args": "{  \n  \"zip_code\": \"90001\",  \n  \"appliance\": \"washer\",  \n  \"preferences\": \"morning\" \n} \n",
+      "latency_ms": 12046.6
+    }
+  ],
+  "turn_response_latencies": [
+    {
+      "turn": 1,
+      "first_audio_latency_ms": 1660.6
+    },
+    {
+      "turn": 2,
+      "first_audio_latency_ms": 4906.5
+    },
+    {
+      "turn": 3,
+      "first_audio_latency_ms": 6284.7
+    }
+  ],
+  "barge_ins_attempted": 1,
+  "events_log": [
+    "tool:call_7HPYfl69hLUVvzcT (12046.6ms) args={  \n  \"zip_code\": \"90001\",  \n  \"appliance\": \"washer\",  \n  \"preferences\": \"morning\" \n} \n"
+  ],
+  "db_summary": null,
+  "db_key_facts": null
+}

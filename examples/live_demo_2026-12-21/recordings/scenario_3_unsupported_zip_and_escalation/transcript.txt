@@ -1,0 +1,5 @@
+ASSISTANT: Hey there, what’s going on with your appliance today?
+USER: Hi, my garage door opener is broken and I also need plumbing help under the sink. No appliance error code. I am in zip code 9999.
+ASSISTANT: I don't handle those directly, but I can get someone from our team to reach out. Would that work for you?
+USER: Please open a callback ticket or pass me to a human supervisor so someone can call me back.
+ASSISTANT: Your ticket number is T-K-T dash K-B-P-V-U-F. Someone from our team will be in contact as soon as possible. Take care!

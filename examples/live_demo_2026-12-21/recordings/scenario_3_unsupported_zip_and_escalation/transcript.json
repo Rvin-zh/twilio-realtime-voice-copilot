@@ -1,0 +1,27 @@
+[
+  {
+    "ts": 1797867809.44,
+    "speaker": "assistant",
+    "text": "Hey there, what\u2019s going on with your appliance today?"
+  },
+  {
+    "ts": 1797867823.03,
+    "speaker": "user",
+    "text": "Hi, my garage door opener is broken and I also need plumbing help under the sink. No appliance error code. I am in zip code 9999."
+  },
+  {
+    "ts": 1797867823.94,
+    "speaker": "assistant",
+    "text": "I don't handle those directly, but I can get someone from our team to reach out. Would that work for you?"
+  },
+  {
+    "ts": 1797867837.16,
+    "speaker": "user",
+    "text": "Please open a callback ticket or pass me to a human supervisor so someone can call me back."
+  },
+  {
+    "ts": 1797867838.28,
+    "speaker": "assistant",
+    "text": "Your ticket number is T-K-T dash K-B-P-V-U-F. Someone from our team will be in contact as soon as possible. Take care!"
+  }
+]
